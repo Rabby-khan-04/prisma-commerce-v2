@@ -47,7 +47,7 @@ export const commonSchema = z.object({
     .string()
     .min(8, "Password must be 8 characters")
     .max(72, "Password must be less then 72 characters")
-    .regex(/[a-zA-z]/, "Password must contain at least one letter")
+    .regex(/[a-zA-Z]/, "Password must contain at least one letter")
     .regex(/[0-9]/, "Password must contain at least one number"),
   nonEmptyString: z.string().trim().min(1, "This field canno"),
   noNegativeNumber: z.coerce.number().nonnegative("Must be zero or positive"),

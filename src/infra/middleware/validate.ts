@@ -36,7 +36,7 @@ export function validate<T extends z.ZodType>(
   };
 }
 
-export const commonSchema = z.object({
+export const commonSchema = {
   uuid: z.uuid("Invalid uuid"),
   pagination: z.object({
     page: z.coerce.number().int().positive().default(1),
@@ -60,6 +60,6 @@ export const commonSchema = z.object({
     .string()
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Invalid slug format")
     .toLowerCase(),
-});
+};
 
 export { z };

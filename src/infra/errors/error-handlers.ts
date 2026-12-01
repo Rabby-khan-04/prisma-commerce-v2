@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import type { ZodError } from "zod";
-import { env } from "../../../config/env";
+
+import { env } from "../../config/env";
 import { AppError, ValidationError } from "./app-error";
 import { ErrorCode } from "./error-code";
 

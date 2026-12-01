@@ -1,5 +1,5 @@
 import type { CookieOptions, Response } from "express";
-import { env } from "../../config/env";
+import { env } from "../../../config/env";
 import { parseDurationToMs } from "../utils/duration";
 
 const isProduction = env.NODE_ENV === "production";

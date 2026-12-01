@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
+import type { ZodError } from "zod";
 import { env } from "../../config/env";
 import { AppError, ValidationError } from "./app-error";
 import { ErrorCode } from "./error-code";
@@ -24,9 +25,7 @@ function hasClientStatus(error: unknown): error is Error & { status: number } {
   return typeof status === "number" && status >= 400 && status < 500;
 }
 
-function formatZodErrors(error: {
-  issues: Array<{ path: (string | number)[]; message: string }>;
-}) {
+export function formatZodErrors(error: ZodError) {
   return error.issues.map((issue) => ({
     field: issue.path.join(".") || "root",
     message: issue.message,
@@ -50,7 +49,7 @@ export function errorHandler(
   if (isZodError(err)) {
     const validationError = new ValidationError(
       "Validation failed!",
-      formatZodErrors(err),
+      formatZodErrors(err as ZodError),
     );
 
     statusCode = validationError.statusCode;

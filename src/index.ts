@@ -24,6 +24,7 @@ async function shutdown(signal: string) {
 }
 
 process.on("SIGINT", () => shutdown("SIGINT"));
+process.on("SIGTERM", () => shutdown("SIGTERM"));
 
 process.on("uncaughtException", (e) => {
   console.log(`Uncaught exception, ERROR: ${e}`);

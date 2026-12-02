@@ -16,13 +16,13 @@ export interface RequestContext<
   query: Q;
   params: P;
   user?: JwtPayload;
-  cookies?: Record<string, string>;
+  cookies: Record<string, string> | undefined;
 }
 
 export interface ActionResult<T = unknown> {
   data: T;
-  message: string;
-  status: number;
+  message?: string;
+  status?: number;
   cookies?: CookieDirective[];
   meta?: PaginationMeta;
 }
@@ -33,7 +33,7 @@ export function controller<
   P = Record<string, string>,
 >(
   handler: (ctx: RequestContext<B, Q, P>) => Promise<ActionResult | void>,
-  options: { status?: number },
+  options?: { status?: number },
 ) {
   return async (req: Request, res: Response, next: NextFunction) => {
     const context: RequestContext = {
@@ -53,10 +53,16 @@ export function controller<
         applyCookieDirectives(res, result.cookies);
       }
 
-      const status = result.status ?? options.status ?? 200;
+      const status = result.status ?? options?.status ?? 200;
       return res
         .status(status)
-        .json(generateResponse(result.data, result.message, result.meta));
+        .json(
+          generateResponse(
+            result.data,
+            result.message ?? "Success",
+            result.meta,
+          ),
+        );
     } catch (error) {
       return next(error);
     }

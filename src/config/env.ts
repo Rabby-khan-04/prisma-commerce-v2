@@ -15,9 +15,8 @@ const envSchema = z.object({
 const result = envSchema.safeParse(process.env);
 
 if (!result.success) {
-  console.log(
-    `Invalid environment Variables: ${z.flattenError(result.error).fieldErrors} `,
-  );
+  const fieldErrors = z.flattenError(result.error).fieldErrors;
+  console.error("Invalid environment variables:", fieldErrors);
 
   process.exit(1);
 }
